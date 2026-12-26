@@ -1,0 +1,10 @@
+This project includes unmodified tutorial source from Awesome LLM Apps,
+Shubham Saboo and contributors, Apache License 2.0.
+Source: https://github.com/Shubhamsaboo/awesome-llm-apps
+Pinned revision: 4e7cb56c5d241f000c744a4cbb7246666c8b5f09
+Original tutorial source lives in upstream/. See LICENSE.
+
+The applied-ai-lab browser, deterministic retrieval and policy engine,
+fixture-based router, MCP server, and tests are separately authored
+adaptations for this portfolio. Original attribution and upstream license
+are retained. No claim is made to authorship of upstream tutorials.
