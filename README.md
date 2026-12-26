@@ -1,6 +1,6 @@
 # Applied AI Portfolio Lab
 
-A small, zero-inference-cost reference implementation adapted from three
+A small, zero-inference-cost reference implementation adapted from six
 [Awesome LLM Apps](https://github.com/Shubhamsaboo/awesome-llm-apps) tutorials.
 Original upstream sources, including their READMEs and tests, are preserved
 under `upstream/` (Apache-2.0; pinned revision in NOTICE).
@@ -13,8 +13,9 @@ python -m http.server 8080
 node --test tests/*.test.mjs
 ```
 
-No install or API keys are required for the browser demo or Node tests. All
-records are synthetic; no data leaves the browser. The browser adaptations:
+No install or API keys are required for the browser demo or Node tests. Default
+records are synthetic; optional CSV and media sources stay in the browser and
+are not uploaded. The browser adaptations:
 
 - **Evidence Search**: BM25 plus TF-IDF cosine retrieval and query-synonym
   normalization, directly quoted evidence with citation IDs and abstention.
@@ -42,12 +43,11 @@ servers, or network calls. Client configuration example:
 
 ## Provenance and limitations
 
-The source tutorials were cloned from the upstream revision specified in NOTICE.
+All six source tutorials were cloned from the upstream revision specified in NOTICE.
 Their code remains unmodified in `upstream/`; the root browser UI, retrieval/policy
 and routing engine, lightweight MCP interface, fixture data, and tests are
 separate portfolio adaptations. Upstream optional model/API examples may cost
-money or require downloads if enabled; this demo never enables them. Never
-use sensitive or private content in the public example. This is a learning
+money or require downloads if enabled; this demo never enables them. Use only non-sensitive content in the demo. This is a learning
 prototype, not a production-grade agent platform.
 
 ## Architecture
