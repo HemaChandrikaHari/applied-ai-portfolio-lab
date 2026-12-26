@@ -57,3 +57,30 @@ Local MCP client -> stdio JSON-RPC endpoint -> same shared engine.
 No persistent data, network calls, or credentials. Test coverage includes
 retrieval relevance/abstention, forbidden tools, explicit approval, routing,
 and local MCP handshake, discovery and tool calls.
+
+## Additional zero-key adaptations
+
+Direct demo links: `?mode=search`, `?mode=policy`, `?mode=router`,
+`?mode=release`, `?mode=data`, `?mode=multimodal`. These select the
+corresponding demo in the public browser interface.
+
+- **Release Radar**: fixture-based version comparison and ranked risk flags,
+  including current-version withdrawal and routine-release filtering. Uses
+  fictional package names. No live GitHub release polling or scheduler.
+- **CSV Data Analysis**: quote-aware CSV parsing (including quoted commas and
+  newlines), numeric-column inference, missing-value handling, mean/median/
+  min/max/sum, and grouped totals with interactive bar charts. Real local CSV
+  input works without external APIs; no generated SQL, code execution or LLM.
+- **Multimodal Evidence**: seeded text, a real synthetic SVG chart and a
+  generated non-musical WAV alert; optional local text/CSV, common image and
+  audio files can be added. Images and audio use user-provided captions and
+  decoded dimension/duration metadata. Retrieval is over text/captions and
+  metadata, with ranked citation IDs and media previews. It does **not**
+  interpret image contents, transcribe speech, generate answers or compute
+  neural multimodal embeddings. Uploaded content stays in memory until reset
+  or page exit. Limit 5 MB per file (20 KB text), maximum 15 sources.
+
+Unmodified tutorials for these three projects also live in `upstream/` at
+the exact revision in NOTICE. Running their actual Gemini/OpenAI/ADK models
+and live integrations is not part of this free public demo. All browser
+modes run on synthetic data or local user input, no credentials.

@@ -1,0 +1,18 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {releaseRisk,releaseBrief,parseCSV,columns,summarize,mediaSearch,mediaFixtures,sampleCSV} from "../advanced.mjs";
+test("rank impactful release and filter routine",()=>{const r=releaseBrief();assert.equal(r.length,4);assert.equal(r[0].package,"sample-web");assert.equal(r[1].package,"sample-auth");assert.equal(releaseBrief(undefined,true).length,5)});
+test("withdrawn current version still reported",()=>{const r=releaseBrief().find(v=>v.package==="sample-queue");assert.equal(r.delta,"same");assert.equal(r.score,4)});
+test("older major release does not raise upgrade signal",()=>assert.equal(releaseRisk({current:"2.0.0",latest:"1.9.0",notes:"Breaking"}).score,0));
+test("invalid prerelease rejected",()=>assert.throws(()=>releaseRisk({current:"1.0.0-rc",latest:"1.0.0",notes:""})));
+test("CSV parses quoted commas and escaped quotes",()=>assert.deepEqual(parseCSV('name,value\r\n"a, b",2\r\n"say ""hi""",3').rows,[["a, b","2"],['say "hi"',"3"]]));
+test("CSV multiline quote",()=>assert.equal(parseCSV('name,value\n"a\nb",2').rows[0][0],"a\nb"));
+test("CSV invalid row width and duplicate headers",()=>{assert.throws(()=>parseCSV("a,b\n1"));assert.throws(()=>parseCSV("a,a\n1,2"))});
+test("CSV invalid closing quote and size",()=>{assert.throws(()=>parseCSV('a,b\n"x"z,2'));assert.throws(()=>parseCSV("a,b\n"+ "X".repeat(100001)))});
+test("CSV numeric column inference",()=>assert.deepEqual(columns(parseCSV("a,b,c\nx,2,\ny,-1,abc\nz,,def")),["b"]));
+test("CSV stats and group sums",()=>{const v=summarize(parseCSV(sampleCSV),"revenue","channel");assert.equal(v.total,5410);assert.equal(v.mean,1082);assert.equal(v.median,1100);assert.equal(v.chart[0].label,"Web");assert.equal(v.chart[0].value,2700)});
+test("missing values ignored with explicit missing count",()=>{const v=summarize(parseCSV("name,n\na,1\nb,\nc,-3"),"n");assert.equal(v.count,2);assert.equal(v.missing,1);assert.equal(v.mean,-1);assert.equal(v.median,-1)});
+test("no numeric coercion of text or formulas",()=>{const t=parseCSV('a,b\nabc,=1+1');assert.deepEqual(columns(t),[]);assert.throws(()=>summarize(t,"b"))});
+test("multimodal text and image metadata search",()=>{const r=mediaSearch("outage duration");assert.equal(r[0].id,"M2");assert.ok(r.some(x=>x.id==="M1"))});
+test("modality scoped search",()=>{const r=mediaSearch("notification tone","audio");assert.equal(r.length,1);assert.equal(r[0].id,"M3")});
+test("invalid modality and unsupported query abstain",()=>{assert.throws(()=>mediaSearch("abc","video"));assert.equal(mediaSearch("unicorn galaxy").length,0)});
+test("user-provided caption searchable, original fixture unchanged",()=>{const d={id:"M4",title:"Local photograph",modality:"image",text:"Human caption: blue bicycles"};assert.equal(mediaSearch("bicycles","image",[...mediaFixtures,d])[0].id,"M4");assert.equal(mediaFixtures.length,3)});

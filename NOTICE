@@ -8,3 +8,7 @@ The applied-ai-lab browser, deterministic retrieval and policy engine,
 fixture-based router, MCP server, and tests are separately authored
 adaptations for this portfolio. Original attribution and upstream license
 are retained. No claim is made to authorship of upstream tutorials.
+Additional preserved upstream tutorials (same pinned revision and license):
+always_on_agents/release_radar_agent
+starter_ai_agents/ai_data_analysis_agent
+rag_tutorials/multimodal_agentic_rag
