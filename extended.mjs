@@ -2,7 +2,7 @@ import {releases,releaseBrief,parseCSV,columns,summarize,sampleCSV,mediaFixtures
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const out=$("extra-output"),form=$("extra-form"),title=$("extra-title"),info=$("extra-info");
-let mode="radar",table=null,media=[...mediaFixtures],next=4,epoch=0;
+let mode="radar",table=null,media=[...mediaFixtures],next=4,epoch=0,mediaBusy=false;
 function field(label,id,tag="input"){let l=el("label",label);l.htmlFor=id;let x=el(tag);x.id=id;form.append(l,x);return x}
 function btn(label,onClick){let b=el("button",label,"primary");b.type="button";b.onclick=onClick;form.append(b);return b}
 function option(select,label,value){let x=el("option",label);x.value=value;select.append(x)}
@@ -31,13 +31,15 @@ function mediaResult(){
  if(!items.length){out.append(el("p","No matching metadata or text. Supply a more specific query or source caption."));return}
  items.forEach(m=>{let box=el("div",undefined,"source-row");box.append(el("strong",m.id+" · "+m.title+" · "+m.modality+" · "+m.score),el("p",m.text));if(m.preview&&m.modality==="image"){const im=el("img");im.src=m.preview;im.alt=m.title;im.className="media-preview";box.append(im)}if(m.preview&&m.modality==="audio"){const a=el("audio");a.controls=true;a.preload="metadata";a.src=m.preview;box.append(a)}out.append(box)})
 }
-function resetMedia(){media.filter(m=>m.preview?.startsWith("blob:")).forEach(m=>URL.revokeObjectURL(m.preview));media=[...mediaFixtures];next=4}
+function resetMedia(){epoch++;media.filter(m=>m.preview?.startsWith("blob:")).forEach(m=>URL.revokeObjectURL(m.preview));media=[...mediaFixtures];next=4}
 window.addEventListener("pagehide",resetMedia);
 async function addMedia(){
+ if(mediaBusy){$("file-status").textContent="A local source is already being read.";return;}
  const startEpoch=epoch;const file=$("local-file").files[0];let caption=$("media-caption").value.trim();if(!file){$("file-status").textContent="Choose one file.";return}
  if(file.size>5*1024*1024){$("file-status").textContent="File exceeds 5 MB.";return}
  if(media.length>=15){$("file-status").textContent="Maximum 15 sources; reset to clear uploads.";return}
  const type=file.type.toLowerCase();let kind,body,preview;
+ mediaBusy=true;
  try{
   if(type==="text/plain"||type==="text/csv"){kind="text";if(file.size>20000)throw Error("Text file exceeds 20 KB.");body=(await file.text()).slice(0,20000);}
   else if(["image/jpeg","image/png","image/webp","image/gif"].includes(type)){kind="image";if(!caption)throw Error("A caption is required for local image search.");preview=URL.createObjectURL(file);
@@ -47,7 +49,7 @@ async function addMedia(){
   else throw Error("Supported formats: plain text, CSV, PNG/JPEG/WebP/GIF, WAV/MP3/OGG/MP4/WebM audio.");
   if(startEpoch!==epoch){if(preview)URL.revokeObjectURL(preview);return;}
   media.push({id:"M"+next++,title:file.name.slice(0,150),modality:kind,text:body,preview});$("file-status").textContent=media.length+" sources · file added locally. Search its caption or text.";$("local-file").value="";$("media-caption").value="";mediaResult();
- }catch(e){if(preview)URL.revokeObjectURL(preview);if(startEpoch===epoch)$("file-status").textContent=e.message}
+ }catch(e){if(preview)URL.revokeObjectURL(preview);if(startEpoch===epoch)$("file-status").textContent=e.message}finally{mediaBusy=false;}
 }
 function choose(nextMode){
  epoch++;mode=nextMode;form.replaceChildren();out.replaceChildren();document.querySelectorAll("[data-extra]").forEach(b=>{b.classList.toggle("active",b.dataset.extra===mode);b.setAttribute("aria-pressed",String(b.dataset.extra===mode))});

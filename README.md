@@ -84,3 +84,6 @@ Unmodified tutorials for these three projects also live in `upstream/` at
 the exact revision in NOTICE. Running their actual Gemini/OpenAI/ADK models
 and live integrations is not part of this free public demo. All browser
 modes run on synthetic data or local user input, no credentials.
+
+### Dec 28 reliability update
+Local malformed MCP null requests now return JSON-RPC Invalid Request without ending the session. Media input processing is single-flight and clearing/switching a mode invalidates stale decode results, avoiding resurrected files. Three added regression checks and the full 41-test local suite passed using synthetic fixtures. This remains a local deterministic teaching demo, not a production multimodal inference service.

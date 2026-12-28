@@ -10,7 +10,7 @@ function send(message){process.stdout.write(JSON.stringify(message)+"\n");}
 for await(const input of line){
  let data;
  try{data=JSON.parse(input)}catch{send({jsonrpc:"2.0",id:null,error:{code:-32700,message:"Parse error"}});continue;}
- if(data.jsonrpc!=="2.0"||typeof data.method!=="string"){send({jsonrpc:"2.0",id:data.id??null,error:{code:-32600,message:"Invalid request"}});continue;}
+ if(!data||typeof data!=="object"||Array.isArray(data)||data.jsonrpc!=="2.0"||typeof data.method!=="string"){send({jsonrpc:"2.0",id:data?.id??null,error:{code:-32600,message:"Invalid request"}});continue;}
  if(!Object.hasOwn(data,"id"))continue;
  try{
   let result;
