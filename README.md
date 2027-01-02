@@ -1,9 +1,22 @@
 # Applied AI Portfolio Lab
 
-A small, zero-inference-cost reference implementation adapted from six
-[Awesome LLM Apps](https://github.com/Shubhamsaboo/awesome-llm-apps) tutorials.
-Original upstream sources, including their READMEs and tests, are preserved
-under `upstream/` (Apache-2.0; pinned revision in NOTICE).
+A practical portfolio case study in building reliable AI-adjacent workflows: evidence retrieval, explicit approval gates, specialist routing, release triage, CSV analytics and multimodal evidence inspection. The browser demo runs locally without API keys or paid inference.
+
+**Scope of the portfolio implementation:** the browser interface, shared deterministic retrieval and policy engine, fixture-based router, local MCP server, additional analytics and media workflows, and regression tests are separate adaptations. The six unmodified [Awesome LLM Apps](https://github.com/Shubhamsaboo/awesome-llm-apps) source tutorials are retained under `upstream/` with their original authorship, README files and tests. See [NOTICE](NOTICE) and [LICENSE](LICENSE).
+
+[Open the interactive demo](https://hemachandrikahari.github.io/applied-ai-portfolio-lab/) · [Engineering scope and limitations](#provenance-and-limitations)
+
+### What the portfolio demonstrates
+
+| Engineering area | Demonstrated implementation |
+| --- | --- |
+| Evidence grounding | BM25 and TF-IDF cosine ranking, cited excerpts and abstention |
+| Agent reliability | Role/tool allowlists, explicit confirmation and decision traces |
+| Tool integration | Shared browser and local stdio MCP engine with bounded synthetic fixtures |
+| Data workflows | Release risk flags, local CSV statistics and caption/metadata-based media evidence |
+| Verification | 41 local synthetic regression tests following the December 28 reliability update |
+
+These are deterministic engineering demonstrations rather than live LLM, production customer, or neural multimodal systems.
 
 ## Run the demo
 
