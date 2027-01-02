@@ -18,6 +18,17 @@ A practical portfolio case study in building reliable AI-adjacent workflows: evi
 
 These are deterministic engineering demonstrations rather than live LLM, production customer, or neural multimodal systems.
 
+## Standalone portfolio extensions
+
+Four new AI-assisted, properly credited projects extend the Lab's concepts into standalone applications. Each has its own source, explicit engineering boundaries, and automated test suite:
+
+- [EvidenceDesk](https://github.com/HemaChandrikaHari/evidence-desk): local lexical retrieval, citations, abstention and synthetic benchmark.
+- [PolicyGate Agent Runner](https://github.com/HemaChandrikaHari/policygate-agent-runner): fixture-only Python policy and typed local MCP requests with approval expiry and idempotency.
+- [Release Risk Radar](https://github.com/HemaChandrikaHari/release-risk-radar): local dependency release triage, strict SemVer and reproducible reports.
+- [CSV Decision Studio](https://github.com/HemaChandrikaHari/csv-decision-studio): local KPI workbench, explicit data-quality checks and JSON exports.
+
+These are separate adaptations; the unmodified Awesome LLM Apps tutorials remain credited in this repository and are not claimed as original work.
+
 ## Run the demo
 
 ```sh
